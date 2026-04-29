@@ -15,15 +15,23 @@
         {% for lab in labs %}
         <div class="col-md-4">
             <div class="card mb-3">
-                <div class="card-body">
+                <div class="card-body text-center">
+                    <img src="assets/img/{{ lab.photo }}" alt="{{ lab.name }}"
+                        style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
                     <h5 class="card-title"><a href="{{ lab.url }}" target="_blank">{{ lab.name }}</a></h5>
-                    <p class="card-text">{{ lab.institution }}</p>
+                    <p class="card-text" style="margin-bottom: 0;">{{ lab.institution }}</p>
+                    <p class="card-text">{{ lab.institution2 }}</p>
                     <small class="text-muted">{{ lab.role }}</small>
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
+
+    <div class="text-center mt-3 mb-3">
+        <a href="teams">Read more about the teams →</a>
+    </div>
+
     <hr />
 </div>
 
@@ -33,22 +41,6 @@
     <hr />
 </div>
 
-<div class="col-xs-12 col-md-12">
-    <h2>Team</h2>
-    <div class="row">
-        {% for member in team %}
-        <div class="col-md-4">
-            <div class="team-card text-center">
-                <img src="{{ member.image_url }}" alt="{{ member.name }}" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;" />
-                <h5>{{ member.name }}</h5>
-                <p class="mb-1">{{ member.role }}</p>
-                <small class="text-muted">{{ member.institution }}</small>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    <hr />
-</div>
 
 <div class="col-xs-12 col-md-12">
     <h2>Funding & Institutions</h2>
